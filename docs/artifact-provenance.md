@@ -37,3 +37,7 @@ The PowerPoint contains static images and external Drive links, not embedded vid
 ## Personal content
 
 The user confirmed data engineering as the main direction, with ML engineering secondary. Internship ownership uses existing source-aligned experience descriptions. No portrait was supplied or invented. Project motivation is framed around the actual engineering problem; no new personal history or unverified individual division of the team project is claimed.
+
+### QuickScout real-player study
+
+The dashboard and comparison PNGs capture Cristiano Ronaldo in the Statistical Profile and Comparison tabs of the [public recruitment workspace](https://quick-scout-football.vercel.app/dashboard/recruitment). The event total sums the five domestic league counts in the [validation report](https://github.com/ChiCoTheLaAnh/QuickScoutFootball/blob/77a8e7584e74e5c2542388b2c3653c19b7d9b5b3/research/wyscout2017/VALIDATION.md). The overlap chart redraws four published comparisons in the [profiling report](https://github.com/ChiCoTheLaAnh/QuickScoutFootball/blob/77a8e7584e74e5c2542388b2c3653c19b7d9b5b3/research/wyscout2017/profiling/README.md). Data collected by Wyscout, released by Luca Pappalardo, Emanuele Massucco and credited source authors under CC BY 4.0.

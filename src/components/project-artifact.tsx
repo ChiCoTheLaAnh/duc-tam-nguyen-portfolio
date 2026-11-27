@@ -7,36 +7,19 @@ import { trackingArtifact } from "@/content/project-stories";
 export function ProjectArtifact({ slug }: { slug: string }) {
   if (slug === "quickscout-football") {
     return (
-      <figure className="project-artifact artifact-pipeline">
-        <a
-          href="/evidence/quickscout-airflow-run.png"
-          target="_blank"
-          rel="noreferrer"
-          aria-label="Inspect original QuickScout pipeline run"
-        >
-          <div className="screenshot-window">
-            <Image
-              src="/evidence/quickscout-airflow-run.png"
-              width={1280}
-              height={720}
-              sizes="(max-width: 800px) 200vw, 1100px"
-              alt="Airflow task list from the actual local QuickScout run, with all six tasks marked successful"
-              className="evidence-screenshot-zoom"
-            />
-          </div>
+      <figure className="project-artifact scout-screen">
+        <a href="/evidence/quickscout-dashboard.png">
+          <Image
+            src="/evidence/quickscout-dashboard.png"
+            alt="Recruitment shortlist and Cristiano Ronaldo’s statistical profile in the 2017/18 Wyscout dashboard"
+            width={2160}
+            height={1536}
+            sizes="(max-width: 800px) 95vw, 640px"
+          />
         </a>
         <figcaption>
-          This recorded local Airflow run shows the six-task workflow, including
-          dbt builds, data tests, and an idempotency check.
+          Cristiano Ronaldo against Salah · Wyscout, 2017/18
         </figcaption>
-        <a
-          className="artifact-source"
-          href="/evidence/quickscout-idempotent-rerun.txt"
-          target="_blank"
-          rel="noreferrer"
-        >
-          Read the original run log <ArrowUpRight size={13} />
-        </a>
       </figure>
     );
   }

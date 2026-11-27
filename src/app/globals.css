@@ -4409,3 +4409,78 @@ h3 {
 .gallery-grid {
   align-items: start;
 }
+.scout-screen img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+.scout-screen {
+  margin: 1.5rem 0;
+}
+.scout-screen figcaption,
+.scout-bars figcaption {
+  margin: 0.8rem 0;
+  font-size: 0.93rem;
+}
+.scout-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.2rem 4rem;
+  margin: 2rem 0;
+}
+.scout-metrics div {
+  display: flex;
+  flex-direction: column-reverse;
+}
+.scout-metrics dd {
+  font-size: clamp(2rem, 5vw, 4rem);
+  font-weight: 700;
+  margin: 0;
+  line-height: 1.1;
+}
+.scout-prose {
+  max-width: 52rem;
+  margin: 3rem auto;
+}
+.scout-prose section {
+  margin: 3rem 0;
+}
+.scout-prose details {
+  padding: 1rem 0;
+  border-block: 1px solid currentColor;
+}
+.scout-prose summary {
+  cursor: pointer;
+  font-weight: 650;
+}
+.scout-bars {
+  margin: 2rem 0;
+}
+.scout-bars div {
+  display: grid;
+  grid-template-columns: minmax(7rem, 1fr) 2fr 3rem;
+  gap: 0.8rem;
+  align-items: center;
+  margin: 0.7rem 0;
+}
+.scout-bars meter {
+  width: 100%;
+  height: 1.5rem;
+  accent-color: #176a60;
+}
+@media (min-width: 801px) {
+  .featured-grid.stories-first {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .featured-grid.stories-first .story-card:has(.project-artifact) {
+    grid-column: 1/-1;
+  }
+  .featured-grid.stories-first .project-serving.story-card {
+    grid-template-columns: 1fr;
+  }
+}
+.scout-actions {
+  flex-wrap: wrap;
+  gap: 12px;
+}

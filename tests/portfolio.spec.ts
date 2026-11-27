@@ -53,14 +53,14 @@ test("filters, mobile navigation, resume download and internal links", async ({
     .getByRole("link", { name: "Projects" })
     .click();
   await expect(page).toHaveURL(/\/projects$/);
-  await expect(page.locator(".project-card")).toHaveCount(5);
+  await expect(page.locator(".project-card")).toHaveCount(6);
   await page
     .getByRole("button", { name: "Data Engineering", exact: true })
     .click();
   await expect(page.locator(".project-card")).toHaveCount(1);
   await expect(page.locator(".project-card")).toContainText("QuickScout");
   await page.getByRole("button", { name: "All projects", exact: true }).click();
-  await expect(page.locator(".project-card")).toHaveCount(5);
+  await expect(page.locator(".project-card")).toHaveCount(6);
   await page.goto("/resume");
   const download = page.getByRole("link", {
     name: "Download PDF",
@@ -136,10 +136,10 @@ test("V2 confirmed content, contact links and project hierarchy", async ({
 }) => {
   await page.goto("/");
   const featured = page.locator(".featured-grid .project-card");
-  await expect(featured).toHaveCount(3);
+  await expect(featured).toHaveCount(4);
   await expect(featured.nth(0)).toContainText("QuickScout");
   await expect(featured.nth(1)).toContainText("Repeat-Order");
-  await expect(featured.nth(2)).toContainText("Text-Prompted");
+  await expect(featured.nth(2)).toContainText("Gold Price Forecasting");
   await expect(
     page.locator('a[href="mailto:ductam.nguyen.201005@gmail.com"]').first(),
   ).toBeVisible();
@@ -149,15 +149,15 @@ test("V2 confirmed content, contact links and project hierarchy", async ({
   ])
     await expect(page.locator(`a[href="${href}"]`).first()).toBeVisible();
   await expect(page.locator(".hero-lab")).toHaveCount(0);
-  await expect(featured.nth(0)).toContainText("second run");
+  await expect(featured.nth(0)).toContainText("2,571 player-season profiles");
   await expect(featured.nth(1)).toContainText("I kept the simpler model");
-  await expect(featured.nth(2)).toContainText("Chi Hieu Nguyen");
+  await expect(featured.nth(3)).toContainText("Football MLOps API");
   await expect(
     page.locator(
       ".featured-grid .project-answers, .featured-grid .evidence-visual",
     ),
   ).toHaveCount(0);
-  for (const card of await featured.all()) {
+  for (const card of [featured.nth(0), featured.nth(1)]) {
     await expect(card.locator(".project-artifact figcaption")).toBeVisible();
   }
   await expect(featured.nth(1)).toContainText("synthetic test fixture");
@@ -165,11 +165,8 @@ test("V2 confirmed content, contact links and project hierarchy", async ({
     '"recommendation_mode": "personalized"',
   );
   await expect(
-    featured.nth(2).getByRole("link", { name: /Open selective clip/ }),
-  ).toHaveAttribute(
-    "href",
-    "https://drive.google.com/file/d/1z06GMwMZlz-uYA9qftWn9Kp_DIPi-y_p/view",
-  );
+    featured.first().getByRole("link", { name: "View Case Study" }),
+  ).toHaveAttribute("href", "/projects/quickscout-football");
   expect(
     await page
       .locator(".recruiter-experience")
@@ -218,9 +215,9 @@ test("V2 confirmed content, contact links and project hierarchy", async ({
   ])
     await expect(page.locator("main")).toContainText(text);
   await page.goto("/projects/quickscout-football");
-  await expect(page.locator("main")).toContainText("76");
-  await expect(page.locator("main")).toContainText("74 tests per build");
-  await expect(page.locator(".orchestration-lane li")).toHaveCount(6);
+  await expect(page.locator("main")).toContainText("27 robustness comparisons");
+  await expect(page.locator("meter")).toHaveCount(4);
+  await expect(page.locator("meter").last()).toHaveAttribute("value", "5");
   await page.goto("/projects/repeat-order-recommendation");
   await expect(page.locator("main")).toContainText("49.18%");
   await expect(page.locator("main")).toContainText("12.526 ms");
@@ -302,7 +299,7 @@ test("mobile primary navigation remains usable without JavaScript", async ({
     ).toBeVisible();
     await nav.getByRole("link", { name: "Projects", exact: true }).click();
     await expect(page).toHaveURL(/\/projects$/);
-    await expect(page.locator(".project-card")).toHaveCount(5);
+    await expect(page.locator(".project-card")).toHaveCount(6);
     expect(
       await page.evaluate(
         () => document.documentElement.scrollWidth <= innerWidth,

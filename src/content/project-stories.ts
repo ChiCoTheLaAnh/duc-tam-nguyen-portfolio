@@ -3,13 +3,6 @@ export const projectStories: Record<
   string,
   { heading: string; paragraphs: string[] }
 > = {
-  "quickscout-football": {
-    heading: "The second run mattered more than the first.",
-    paragraphs: [
-      "I built QuickScout to turn football API data into tables I could analyze with SQL. Getting data in was the starting point; handling quotas, retries, and repeated runs was the harder part.",
-      "I used stable keys and idempotent upserts so a rerun wouldn’t create duplicate facts. A separate local Airflow workflow let me test recovery and check that the data stayed unchanged.",
-    ],
-  },
   "repeat-order-recommendation": {
     heading: "I kept the simpler model.",
     paragraphs: [
@@ -48,4 +41,14 @@ export const trackingArtifact = {
     "https://drive.google.com/file/d/1z06GMwMZlz-uYA9qftWn9Kp_DIPi-y_p/view",
   caption:
     "Actual frames from our CS 415 slides: clip 12699538, prompted with ‘person’, was reviewed as wrong-object tracking in the baseline and good tracking with selective re-grounding.",
+};
+
+export const recruitmentDemo =
+  "https://quick-scout-football.vercel.app/dashboard/recruitment";
+
+export const goldForecast = {
+  title: "Gold Price Forecasting",
+  description:
+    "Forecasting gold prices with macroeconomic indicators and event signals, using a random walk as the baseline for regime-aware gradient boosting.",
+  github: "https://github.com/ChiCoTheLaAnh/CS483Project",
 };

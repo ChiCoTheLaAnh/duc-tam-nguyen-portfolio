@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { projects } from "@/content/projects";
 import { experience, site } from "@/content/site";
-import { ProjectCard } from "@/components/project-card";
+import { GoldForecastCard, ProjectCard } from "@/components/project-card";
 import { ContactCTA, SocialLinks } from "@/components/shared";
 import { pageMetadata } from "@/lib/metadata";
 export const metadata = pageMetadata(
@@ -85,7 +85,15 @@ export default function Home() {
         </div>
         <div className="project-grid featured-grid stories-first">
           {projects
-            .filter((p) => p.featured)
+            .filter(
+              (p) => p.featured && p.slug !== "text-prompted-video-tracking",
+            )
+            .map((p) => (
+              <ProjectCard key={p.slug} project={p} />
+            ))}
+          <GoldForecastCard />
+          {projects
+            .filter((p) => p.slug === "football-mlops-api")
             .map((p) => (
               <ProjectCard key={p.slug} project={p} />
             ))}

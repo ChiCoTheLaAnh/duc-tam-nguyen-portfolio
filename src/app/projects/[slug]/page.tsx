@@ -1,3 +1,4 @@
+import { QuickScoutStudy } from "@/components/quickscout-study";
 import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
 import { ArrowLeft, ArrowUpRight, GitFork } from "lucide-react";
@@ -36,6 +37,7 @@ export default async function CaseStudy({
     permanentRedirect("/projects/multilabel-image-classification");
   const p = projects.find((p) => p.slug === slug);
   if (!p) notFound();
+  if (p.slug === "quickscout-football") return <QuickScoutStudy project={p} />;
   const proof = projectEvidence[p.slug];
   const next = projects[(projects.indexOf(p) + 1) % projects.length];
   return (
