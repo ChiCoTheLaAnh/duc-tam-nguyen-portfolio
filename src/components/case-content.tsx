@@ -47,9 +47,8 @@ export function Decisions({ project }: { project: Project }) {
       <p className="eyebrow">THE REASONING BEHIND THE SYSTEM</p>
       <h2 id="decisions-title">Decisions that mattered.</h2>
       <div className="decision-grid">
-        {project.decisions.map((d, i) => (
+        {project.decisions.map((d) => (
           <article key={d.title}>
-            <span className="index">DECISION 0{i + 1}</span>
             <h3>{d.title}</h3>
             <p>{d.body}</p>
           </article>

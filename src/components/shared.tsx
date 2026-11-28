@@ -67,7 +67,6 @@ export function Footer() {
       <div>
         <Link className="footer-name" href="/">
           {site.name}
-          <span>.</span>
         </Link>
         <p>Computer Science at UIC · Chicago, IL</p>
       </div>

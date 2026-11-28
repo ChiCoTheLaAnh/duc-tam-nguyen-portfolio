@@ -34,7 +34,7 @@ export const metadata: Metadata = {
     images: site.url ? [`${site.url}/opengraph-image`] : [],
   },
 };
-export const viewport: Viewport = { themeColor: "#faf9f5" };
+export const viewport: Viewport = { themeColor: "#ffffff" };
 export default function RootLayout({
   children,
 }: {

@@ -5,24 +5,24 @@ export const resumeProjects = [
   {
     slug: "quickscout-football",
     bullets: [
-      "Built a quota-aware API-Football ELT pipeline, ingesting 20 player profiles and 20 season-stat records into PostgreSQL with pagination, bounded retries, deduplication, and idempotent upserts.",
-      "Developed a six-model dbt star schema with 76 automated CI data-quality tests; preserved all 40 hosted season-stat rows across two idempotent builds with zero duplicate fact keys.",
-      "Orchestrated a six-task local Airflow DAG for source validation, dbt transformations, and checksum verification; demonstrated retry recovery and consistent results across two local runs with zero duplicate records.",
+      "Built a scouting tool to find wide attackers with a playing style similar to Mohamed Salah’s. Ranked 150 candidates using seven measures from 2017/18 Wyscout match events: six per-90 rates and pass completion.",
+      "Compared five ranking methods and built side-by-side profiles showing how each player’s shooting, passing, and other recorded actions contributed to the comparison.",
+      "Built a PostgreSQL pipeline for API-Football with six dbt models and 76 fixture-backed CI checks. Hosted builds preserved all 40 season-stat rows. A separate local Airflow run demonstrated retry recovery and reproduced 20 fixture rows without duplicates.",
     ],
   },
   {
     slug: "repeat-order-recommendation",
     bullets: [
-      "Built an end-to-end repeat-order recommendation pipeline using Python, pandas, and scikit-learn, processing more than one million retail transactions and generating 3.86 million candidate recommendations.",
-      "Engineered customer-product features and benchmarked heuristic, Logistic Regression, and XGBoost ranking models, achieving approximately 0.378 NDCG@10 and 49.18% Recall@100 in candidate retrieval.",
-      "Developed a FastAPI inference service with automated testing and performance benchmarking, achieving 12.53 ms p95 latency under five concurrent clients and approximately 625 requests per second in the reported local benchmark.",
+      "Predicted repeat purchases using over one million retail transactions. Generated 3.86 million candidates and recovered 49.18% of repeat purchases in the top 100 during training retrieval.",
+      "Improved validation NDCG@10 from 0.335 to 0.378. Logistic regression nearly matched XGBoost (0.380) at about one sixty-sixth of its model size.",
+      "Built and tested a FastAPI service. Under five concurrent clients, the local benchmark measured 12.53 ms p95 latency and about 625 requests per second.",
     ],
   },
   {
     slug: "text-prompted-video-tracking",
     bullets: [
       "Developed a text-prompted video object tracking pipeline integrating Grounding DINO for object detection and SAM2 for temporal mask propagation.",
-      "Designed and evaluated baseline tracking and two re-grounding strategies across 19 video clips, identifying improvements in nine clips with selective periodic re-grounding and analyzing temporal consistency trade-offs.",
+      "Compared two re-detection strategies with baseline tracking across 19 clips. In a visual review, selective periodic re-detection improved tracks in 9 of 19 clips.",
     ],
   },
 ];

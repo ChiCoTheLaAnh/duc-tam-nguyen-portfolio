@@ -113,6 +113,8 @@ export default function Resume() {
                   <h3>
                     <Link href={`/projects/${p.slug}`}>
                       {p.title}
+                      {entry.slug === "quickscout-football" &&
+                        " | Player Similarity Search"}
                       <ArrowUpRight size={14} />
                     </Link>
                   </h3>

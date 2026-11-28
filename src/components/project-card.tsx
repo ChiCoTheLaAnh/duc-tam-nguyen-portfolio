@@ -10,17 +10,17 @@ export function ProjectCard({ project: p }: { project: Project }) {
   return (
     <article className={`project-card story-card project-${p.visual}`}>
       <div className="card-body">
-        <p className="eyebrow">
-          {p.number} / {p.category}
-        </p>
         <h3>
           <Link href={`/projects/${p.slug}`}>{p.title}</Link>
         </h3>
         {scout ? (
           <div className="project-story">
             <p className="story-heading">{p.shortTitle}</p>
-            <p>{p.description}</p>
-            <p>{p.technologies.join(" · ")}</p>
+            <p>
+              Which forwards played most like Mohamed Salah? I used 3.07 million
+              events to build 2,571 player-season profiles and compare five
+              ranking methods across 150 candidates.
+            </p>
           </div>
         ) : story ? (
           <div className="project-story">
@@ -32,16 +32,14 @@ export function ProjectCard({ project: p }: { project: Project }) {
         ) : (
           <p>{p.description}</p>
         )}
+        {scout && <ProjectArtifact slug={p.slug} />}
         <div className={scout ? "story-links scout-actions" : "story-links"}>
-          <Link
-            href={`/projects/${p.slug}`}
-            className={scout ? "button dark" : "text-link"}
-          >
+          <Link href={`/projects/${p.slug}`} className="text-link">
             {scout ? "View Case Study" : "Read the story"}{" "}
             <ArrowUpRight size={16} />
           </Link>
           {scout && (
-            <a className="button outline" href={recruitmentDemo}>
+            <a className="text-link" href={recruitmentDemo}>
               Live Demo <ArrowUpRight size={16} />
             </a>
           )}
@@ -50,7 +48,7 @@ export function ProjectCard({ project: p }: { project: Project }) {
           </a>
         </div>
       </div>
-      {p.featured && <ProjectArtifact slug={p.slug} />}
+      {p.featured && !scout && <ProjectArtifact slug={p.slug} />}
     </article>
   );
 }
@@ -58,7 +56,6 @@ export function ProjectCard({ project: p }: { project: Project }) {
 export function GoldForecastCard() {
   return (
     <article className="project-card card-body">
-      <p className="eyebrow">03 / Time Series</p>
       <h3>{goldForecast.title}</h3>
       <p>{goldForecast.description}</p>
       <a className="text-link" href={goldForecast.github}>

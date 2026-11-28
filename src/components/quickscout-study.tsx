@@ -15,13 +15,12 @@ export function QuickScoutStudy({ project: p }: { project: Project }) {
         ← All projects
       </Link>
       <header className="case-header">
-        <p className="eyebrow">{p.category}</p>
         <h1>{p.title}</h1>
         <p className="intro-copy">{p.shortTitle}</p>
         <p>
-          Which wide forwards in Europe’s five major leagues played most like
-          Mohamed Salah in 2017/18? A scout can inspect where each match holds
-          up and where to look next on video.
+          Which forwards played most like Salah in 2017/18? Changing the
+          similarity method kept 9–10 of the original top ten. Relaxing the
+          positional eligibility rule kept only five.
         </p>
         <div className="hero-actions">
           <a className="button dark" href={recruitmentDemo}>

@@ -23,11 +23,11 @@ export const site = {
   },
   educationDates: "August 2023 – May 2027",
   coursework: [
+    "Applied Statistics & Regression Analysis",
     "Machine Learning",
-    "Applied Statistics",
-    "Computer Vision",
-    "Data Science",
+    "Database Systems",
     "Big Data Mining",
+    "Computer Vision",
   ],
   gpa: "3.6/4.0",
   achievement: "Dean’s List",
@@ -72,7 +72,7 @@ export const capabilities = [
     ],
   },
   {
-    title: "Machine learning",
+    title: "ML and Analytics",
     description: "Experiments with a path to an application.",
     tools: ["scikit-learn", "XGBoost", "PyTorch", "FastAPI", "pandas"],
   },
@@ -86,22 +86,27 @@ export const experience = [
     resumeBullets: [
       "Implemented and evaluated face recognition pipelines using ResNet and Vision Transformer (ViT) backbones in Python, benchmarking recognition accuracy and inference latency to assess model performance and deployment trade-offs.",
       "Analyzed external NIST FRTE 1:N identification benchmarks across galleries of up to 1.6 million identities, examining false positive and false negative identification rates (FPIR/FNIR) to evaluate accuracy and scalability.",
-      "Synthesized experimental findings, technical benchmarks, and implementation constraints into comparative reports supporting internal computer vision research.",
+      "Contributed to data management advisory documentation for government and defense organizations, covering data architecture, data quality, data modeling, and data security.",
     ],
-    role: "Computer Vision / AI Intern",
-    field: "Computer vision",
+    role: "AI & Data Management Intern",
+    field: "Computer vision and data management",
     dates: "May 2025 – August 2025",
     description:
       "Implemented and evaluated face recognition pipelines using ResNet and Vision Transformer backbones, benchmarking recognition accuracy and inference latency.",
     outcomes: [
-      "Synthesized experimental findings, technical benchmarks, and implementation constraints into comparative reports supporting internal computer vision research.",
+      "Contributed to data management advisory documentation for government and defense organizations, covering data architecture, data quality, data modeling, and data security.",
       "Analyzed external NIST FRTE 1:N identification benchmarks with galleries of up to 1.6 million identities.",
       "Examined FPIR/FNIR and deployment trade-offs. The gallery size describes the external benchmark, not an internal system I deployed or evaluated.",
     ],
     homeSummary:
       "I evaluated ResNet and ViT face-recognition pipelines in Python, comparing accuracy and inference latency.",
     highlight: "Face recognition · ResNet & ViT",
-    skills: ["ResNet", "Vision Transformers", "Model evaluation"],
+    skills: [
+      "ResNet",
+      "Vision Transformers",
+      "Model evaluation",
+      "Data management",
+    ],
   },
   {
     company: "Viettel High Tech",

@@ -6,8 +6,7 @@ export const projectStories: Record<
   "repeat-order-recommendation": {
     heading: "I kept the simpler model.",
     paragraphs: [
-      "Could purchase history make a useful next-order recommendation? I built a retrieval-and-ranking pipeline, then compared a personalized heuristic, logistic regression, and XGBoost.",
-      "XGBoost scored only slightly higher, while logistic regression’s artifact was about 66× smaller. I chose logistic regression for the FastAPI service and checked that API rankings matched offline inference.",
+      "Logistic regression improved validation NDCG by 12.8% over the personalized heuristic. XGBoost scored slightly higher, but its model artifact was about 66 times larger. I chose logistic regression for the API.",
     ],
   },
   "text-prompted-video-tracking": {

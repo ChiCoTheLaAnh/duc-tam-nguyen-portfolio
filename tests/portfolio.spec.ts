@@ -175,14 +175,12 @@ test("V2 confirmed content, contact links and project hierarchy", async ({
           !!(
             el.compareDocumentPosition(
               document.getElementById("selected-work")!,
-            ) & Node.DOCUMENT_POSITION_FOLLOWING
+            ) & Node.DOCUMENT_POSITION_PRECEDING
           ),
       ),
   ).toBe(true);
-  await expect(page.getByLabel("Resume at a glance")).toContainText("3.6/4.0");
-  await expect(page.locator(".hero")).toContainText(
-    "My main direction is data engineering",
-  );
+  await expect(page.locator(".home-roles li")).toHaveCount(3);
+  await expect(page.locator(".hero")).toContainText("teaching assistant");
   for (const image of await page.locator(".featured-grid img").all()) {
     await image.scrollIntoViewIfNeeded();
     await expect(image).toBeVisible();
@@ -191,7 +189,7 @@ test("V2 confirmed content, contact links and project hierarchy", async ({
       .toBeGreaterThan(0);
   }
   await expect(
-    page.getByRole("link", { name: "Read my resume", exact: true }),
+    page.locator(".hero").getByRole("link", { name: "Resume", exact: true }),
   ).toHaveAttribute("href", "/resume");
   await page.goto("/experience");
   await expect(page.locator("main")).toContainText("Viettel High Tech");
@@ -203,6 +201,8 @@ test("V2 confirmed content, contact links and project hierarchy", async ({
     "CS 341",
     "100 students",
     "external NIST FRTE 1:N",
+    "AI & Data Management Intern",
+    "data management advisory documentation",
   ])
     await expect(page.locator("main")).toContainText(text);
   await page.goto("/about");
@@ -210,7 +210,8 @@ test("V2 confirmed content, contact links and project hierarchy", async ({
     "Mathematics",
     "3.6/4.0",
     "Dean’s List",
-    "Applied Statistics",
+    "Applied Statistics & Regression Analysis",
+    "Database Systems",
     "Big Data Mining",
   ])
     await expect(page.locator("main")).toContainText(text);

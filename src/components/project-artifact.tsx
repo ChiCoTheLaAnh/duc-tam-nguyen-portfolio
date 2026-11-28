@@ -14,7 +14,7 @@ export function ProjectArtifact({ slug }: { slug: string }) {
             alt="Recruitment shortlist and Cristiano Ronaldo’s statistical profile in the 2017/18 Wyscout dashboard"
             width={2160}
             height={1536}
-            sizes="(max-width: 800px) 95vw, 640px"
+            sizes="(max-width: 800px) 95vw, 1024px"
           />
         </a>
         <figcaption>

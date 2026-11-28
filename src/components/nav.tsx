@@ -37,7 +37,6 @@ export function Nav() {
           aria-label={`${site.name} home`}
         >
           {site.name}
-          <span>.</span>
         </Link>
         <button
           ref={toggleRef}
